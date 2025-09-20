@@ -2,6 +2,7 @@ import React from "react";
 import store from "../../../assets/store.png";
 import Storeproduct from "./Storeproduct";
 import Storesidebar from "./Storesidebar";
+import Users from "./Users";
 
 const Store = () => {
   return (
@@ -25,7 +26,8 @@ const Store = () => {
       <div className="w-full border border-gray-300"></div>
       <div className="w-full flex flex-row items-start justify-center gap-10 p-10">
         <Storesidebar />
-        <Storeproduct />
+        {/* <Storeproduct /> */}
+        <Users />
       </div>
     </div>
   );

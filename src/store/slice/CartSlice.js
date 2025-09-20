@@ -10,6 +10,9 @@ const cartSlice = createSlice({
   reducers: {
     addToCart: (state, action) => {
       const product = action.payload;
+      // console.log( "product",product);
+      // console.log( "state",state.items);
+      // console.log("action", action);
       const existing = state.items.find(i => i.id === product.id);
       if (existing) {
         existing.qty += 1;
