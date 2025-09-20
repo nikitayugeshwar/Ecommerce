@@ -5,9 +5,11 @@ import { CgProfile } from "react-icons/cg";
 import { MdOutlineShoppingCart } from "react-icons/md";
 import Storecard from "./Storecard";
 import { Link } from "react-router-dom";
+import { useSelector } from "react-redux";
 
 const Navbar = () => {
   const [isStoreOpen, setIsStoreOpen] = useState(false);
+  const items = useSelector((state) => state.cart.items);
   return (
     <div className="h-16 w-full  flex flex-col items-center justify-around ">
       <div className="h-20 w-full bg-black flex items-center justify-around  absolute top-0">
@@ -45,6 +47,9 @@ const Navbar = () => {
           <Link to="/user/cart">
             <div className="px-2 py-2 bg-white rounded-sm flex items-center justify-center">
               <MdOutlineShoppingCart color="black" size={20} />
+              <div className="h-6 w-6 bg-gray-300 rounded-full text-black text-xs flex items-center justify-center  relative left-2 top-[-15px]">
+                {items.length}
+              </div>
             </div>
           </Link>
           <button className="py-2 px-5 bg-white rounded-sm flex items-center justify-center text-black">

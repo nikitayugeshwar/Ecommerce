@@ -16,11 +16,18 @@ import fridge2 from "../../../assets/fridge2.png";
 import mixer from "../../../assets/mixer.png";
 // import productdet1 from "../../../assets/productdet1.png";
 import recently1 from "../../../assets/recently1.png";
+import { useDispatch } from "react-redux";
+import { addToCart } from "../../../store/slice/CartSlice";
 
 const ProductDetails = () => {
   const [counter, setCounter] = useState(0);
   const { id } = useParams();
-  console.log(id);
+
+  const dispatch = useDispatch();
+  const handleAdd = ({ id, name, price, image }) => {
+    dispatch(addToCart({ id, name, price, image }));
+    alert("Product added to cart");
+  };
   const productList = [
     {
       id: 1,
@@ -195,8 +202,21 @@ const ProductDetails = () => {
                         +
                       </button>
                     </div>
-                    <button className="bg-black px-47 text-white text-2xl">
+                    <button className="bg-black px-20 text-white text-2xl">
                       Order
+                    </button>
+                    <button
+                      className="bg-black text-white px-20 "
+                      onClick={() => {
+                        handleAdd({
+                          id: item.id,
+                          name: item.name,
+                          price: item.price,
+                          image: item.image,
+                        });
+                      }}
+                    >
+                      Add to cart
                     </button>
                   </div>
                 </div>

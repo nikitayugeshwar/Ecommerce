@@ -23,12 +23,14 @@ const Product = ({ name, price, image, id }) => {
       <h1 className="text-black text-md font-normal w-[95%]">{name}</h1>
       <p>₹{price}</p>
       <div className="flex flex-row gap-2 ">
-        <button
-          onClick={handleAdd}
-          className="px-1 py-1 bg-black text-white text-sm cursor-pointer"
-        >
-          Add To Cart
-        </button>
+        <Link to="/user/cart">
+          <button
+            onClick={handleAdd}
+            className="px-1 py-1 bg-black text-white text-sm cursor-pointer"
+          >
+            Add To Cart
+          </button>
+        </Link>
         <button className="border border-gray-300 px-2 py-2 text-sm">
           <FaRegHeart />
         </button>
